@@ -1,128 +1,111 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Criar conta | NEXOR</title>
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: #080d19;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
-
-.container {
-    width: 100%;
-    max-width: 420px;
-}
-
-.logo {
-    color: #168cff;
-    font-size: 38px;
-    font-weight: bold;
-    text-align: center;
-    letter-spacing: 5px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: #a9b9d0;
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-h2 {
-    margin-bottom: 22px;
-}
-
-label {
-    display: block;
-    margin: 15px 0 8px;
-    color: #cbd5e1;
-    font-size: 14px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #243650;
-    border-radius: 9px;
-    background: #111c2e;
-    color: white;
-    outline: none;
-}
-
-input:focus {
-    border-color: #168cff;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 9px;
-    background: #168cff;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-}
-
-.login {
-    text-align: center;
-    color: #a9b9d0;
-    margin-top: 22px;
-    font-size: 14px;
-}
-
-a {
-    color: #00cfff;
-    text-decoration: none;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta | NEXOR</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 30px 16px;
+      display: grid; place-items: center;
+      background: #080d1c; color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 430px; padding: 32px;
+      background: #111a30; border: 1px solid #263b63;
+      border-radius: 18px;
+    }
+    h1 { color: #55c9ff; text-align: center; }
+    p { color: #aab8d0; text-align: center; }
+    label { display: block; margin: 16px 0 7px; }
+    input {
+      width: 100%; padding: 13px; border-radius: 8px;
+      border: 1px solid #344768; background: #080f20;
+      color: white; font-size: 16px;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 22px;
+      border: 0; border-radius: 8px; background: #168de0;
+      color: white; font-weight: bold; font-size: 16px;
+    }
+    #status { margin-top: 16px; overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
-<div class="container">
+  <main class="card">
+    <h1>NEXOR</h1>
+    <p>Crie sua conta e conecte-se sem limites.</p>
 
-    <div class="logo">NEXOR</div>
-    <p class="subtitle">Conexões sem limites</p>
+    <form id="signup-form">
+      <label for="name">Nome completo</label>
+      <input id="name" required autocomplete="name">
 
-    <h2>Crie sua conta</h2>
+      <label for="username">Nome de usuário (@)</label>
+      <input id="username" required maxlength="20" autocomplete="username">
 
-    <form>
-        <label>Nome completo</label>
-        <input type="text" placeholder="Seu nome">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required autocomplete="email">
 
-        <label>Nome de usuário</label>
-        <input type="text" placeholder="@seuusuario">
+      <label for="password">Senha (mínimo 8 caracteres)</label>
+      <input id="password" type="password" minlength="8" required autocomplete="new-password">
 
-        <label>E-mail</label>
-        <input type="email" placeholder="seu@email.com">
+      <label for="birthdate">Data de nascimento</label>
+      <input id="birthdate" type="date" required>
 
-        <label>Senha</label>
-        <input type="password" placeholder="Crie uma senha">
-
-        <label>Data de nascimento</label>
-        <input type="date">
-
-        <button type="button">Criar conta</button>
+      <button id="submit-button" type="submit">Criar minha conta</button>
+      <p id="status" role="status"></p>
     </form>
+  </main>
 
-    <p class="login">
-        Já tem uma conta? <a href="login.html">Entrar</a>
-    </p>
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-</div>
+    const SUPABASE_URL = https://fuzgqjgyjijtpmwyltld.supabase.co
+    const SUPABASE_KEY = sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const form = document.getElementById("signup-form");
+    const status = document.getElementById("status");
+    const button = document.getElementById("submit-button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "Criando sua conta...";
+      button.disabled = true;
+
+      const name = document.getElementById("name").value.trim();
+      const username = document.getElementById("username").value
+        .trim().replace(/^@/, "").toLowerCase();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const birthdate = document.getElementById("birthdate").value;
+
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name, username, birthdate }
+          }
+        });
+
+        if (error) throw error;
+
+        status.textContent = data.session
+          ? "Conta criada! Você já pode entrar."
+          : "Conta criada! Confira seu e-mail para confirmar o cadastro.";
+        form.reset();
+      } catch (error) {
+        status.textContent = "Não foi possível criar a conta: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
+
