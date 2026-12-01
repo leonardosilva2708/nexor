@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar | NEXOR</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d19;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.logo {
+    text-align: center;
+    color: #168cff;
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9b9d0;
+    margin-bottom: 40px;
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #243650;
+    border-radius: 9px;
+    background: #111c2e;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #168cff;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: 12px;
+    color: #00cfff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #168cff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.divider {
+    text-align: center;
+    color: #718096;
+    margin: 25px 0;
+    font-size: 13px;
+}
+
+.social {
+    background: #111c2e;
+    border: 1px solid #243650;
+    margin-top: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: #a9b9d0;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+a {
+    color: #00cfff;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="logo">NEXOR</div>
+    <p class="subtitle">Conexões sem limites</p>
+
+    <h2>Bem-vindo de volta!</h2>
+
+    <form>
+        <label>E-mail</label>
+        <input type="email"
+        placeholder="Seu e-mail">
+
+        <label>Senha</label>
+        <input type="password"
+        placeholder="Sua senha">
+
+        <a href="#" class="forgot">
+        Esqueceu sua senha?
+        </a>
+
+        <button type="button">
+        Entrar
+        </button>
+    </form>
+
+    <div class="divider">
+    OU ENTRE COM
+    </div>
+
+    <button class="social" type="button">
+    Continuar com Google
+    </button>
+
+    <button class="social" type="button">
+    Continuar com Apple
+    </button>
+
+    <p class="footer">
+    Ainda não tem conta?
+    <a href="cadastro.html">Criar conta</a>
+    </p>
+
+</div>
+</body>
+</html>
