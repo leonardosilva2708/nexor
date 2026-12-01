@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar conta | NEXOR</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d19;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.logo {
+    color: #168cff;
+    font-size: 38px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a9b9d0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #243650;
+    border-radius: 9px;
+    background: #111c2e;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #168cff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #168cff;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.login {
+    text-align: center;
+    color: #a9b9d0;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+a {
+    color: #00cfff;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="logo">NEXOR</div>
+    <p class="subtitle">Conexões sem limites</p>
+
+    <h2>Crie sua conta</h2>
+
+    <form>
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome">
+
+        <label>Nome de usuário</label>
+        <input type="text" placeholder="@seuusuario">
+
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+
+        <label>Senha</label>
+        <input type="password" placeholder="Crie uma senha">
+
+        <label>Data de nascimento</label>
+        <input type="date">
+
+        <button type="button">Criar conta</button>
+    </form>
+
+    <p class="login">
+        Já tem uma conta? <a href="login.html">Entrar</a>
+    </p>
+
+</div>
+</body>
+</html>
