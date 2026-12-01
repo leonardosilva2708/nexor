@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXOR | Dashboard</title>
+<title>NEXOR | Seu espaço</title>
 
 <style>
 * {
@@ -20,13 +20,22 @@ body {
     min-height: 100vh;
 }
 
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
 .layout {
     display: flex;
     min-height: 100vh;
 }
 
 .sidebar {
-    width: 250px;
+    width: 245px;
+    flex-shrink: 0;
     background: #0d1525;
     border-right: 1px solid #1c2c44;
     padding: 25px 18px;
@@ -71,27 +80,115 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    margin-bottom: 40px;
-}
-
-.profile {
-    color: #00cfff;
-    background: #10243c;
-    padding: 12px 18px;
-    border-radius: 20px;
-}
-
-.welcome {
     margin-bottom: 30px;
 }
 
+.header h2 {
+    font-size: 22px;
+}
+
+.logout {
+    background: #19283e;
+    color: #a9c5e8;
+    border: 1px solid #30486c;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
 .welcome h1 {
-    font-size: 30px;
+    font-size: 29px;
     margin-bottom: 10px;
 }
 
 .welcome p {
     color: #94a3b8;
+}
+
+.profile-card {
+    background: #101b2d;
+    border: 1px solid #243650;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.cover {
+    height: 175px;
+    background: linear-gradient(120deg, #071b3b, #075da5, #552a91);
+    background-size: cover;
+    background-position: center;
+}
+
+.profile-content {
+    padding: 0 25px 25px;
+    position: relative;
+}
+
+.avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 5px solid #101b2d;
+    background: #18375d;
+    object-fit: cover;
+    margin-top: -56px;
+    position: relative;
+}
+
+.profile-info {
+    margin-top: 12px;
+}
+
+.profile-info h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.username {
+    color: #39a5ff;
+    margin-bottom: 13px;
+}
+
+.description {
+    color: #a9b9d0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #19283e;
+    color: #c4d5e9;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #35d58a;
+}
+
+.edit-button, .save-button {
+    background: linear-gradient(90deg, #0878ed, #18bfe8);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.edit-button {
+    margin-top: 18px;
 }
 
 .section-title {
@@ -109,7 +206,7 @@ body {
     border: 1px solid #243650;
     padding: 24px;
     border-radius: 14px;
-    min-height: 150px;
+    min-height: 145px;
 }
 
 .card h3 {
@@ -123,15 +220,107 @@ body {
     line-height: 1.5;
 }
 
-.create {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: #168cff;
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #101b2d;
+    border: 1px solid #31517b;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.modal-box h2 {
+    margin-bottom: 22px;
+    color: #39a5ff;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    color: #c8d8ef;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.field input, .field textarea, .field select {
+    width: 100%;
+    padding: 12px;
+    background: #080f20;
     color: white;
-    font-weight: bold;
+    border: 1px solid #30486c;
+    border-radius: 8px;
+    outline: none;
+}
+
+.field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.field input:focus, .field textarea:focus {
+    border-color: #27a9ff;
+}
+
+.upload {
+    display: block;
+    background: #19283e;
+    border: 1px dashed #4385c5;
+    color: #8ecaff;
+    padding: 13px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload input {
+    display: none;
+}
+
+.preview {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 12px auto;
+    display: none;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.actions button {
+    flex: 1;
+}
+
+.cancel {
+    background: #26364d;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
 }
 
 @media (max-width: 650px) {
@@ -143,14 +332,19 @@ body {
         width: 100%;
         border-right: 0;
         border-bottom: 1px solid #1c2c44;
+        padding: 18px;
     }
 
     .logo {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
+    }
+
+    .menu-title {
+        margin-top: 15px;
     }
 
     .main {
-        padding: 22px 16px;
+        padding: 22px 15px;
     }
 
     .cards {
@@ -160,6 +354,14 @@ body {
     .welcome h1 {
         font-size: 24px;
     }
+
+    .cover {
+        height: 135px;
+    }
+
+    .profile-content {
+        padding: 0 17px 20px;
+    }
 }
 </style>
 </head>
@@ -167,66 +369,282 @@ body {
 <body>
 <div class="layout">
 
-    <aside class="sidebar">
-        <div class="logo">NEXOR</div>
+<aside class="sidebar">
+    <div class="logo">NEXOR</div>
 
-        <p class="menu-title">PRINCIPAL</p>
-        <div class="menu-item active">⌂ Início</div>
-        <div class="menu-item">◉ Comunidades</div>
-        <div class="menu-item">♧ Amigos</div>
-        <div class="menu-item">✉ Mensagens</div>
+    <p class="menu-title">PRINCIPAL</p>
+    <div class="menu-item active">⌂ Início</div>
+    <div class="menu-item">◉ Comunidades</div>
+    <div class="menu-item">♧ Amigos</div>
+    <div class="menu-item">✉ Mensagens</div>
 
-        <p class="menu-title">COMUNICAÇÃO</p>
-        <div class="menu-item">◉ Salas de voz</div>
-        <div class="menu-item">▣ Transmissões</div>
+    <p class="menu-title">COMUNICAÇÃO</p>
+    <div class="menu-item">◉ Salas de voz</div>
+    <div class="menu-item">▣ Transmissões</div>
 
-        <p class="menu-title">CONTA</p>
-        <div class="menu-item">⚙ Configurações</div>
-    </aside>
+    <p class="menu-title">CONTA</p>
+    <div class="menu-item">⚙ Configurações</div>
+</aside>
 
-    <main class="main">
+<main class="main">
 
-        <header class="header">
-            <h2>Seu espaço</h2>
-            <div class="profile">Meu perfil</div>
-        </header>
+<header class="header">
+    <h2>Seu espaço</h2>
+    <button class="logout" id="logout">Sair da conta</button>
+</header>
 
-        <section class="welcome">
-            <h1>Bem-vindo ao NEXOR!</h1>
-            <p>Conexões sem limites. Seu mundo começa aqui.</p>
-        </section>
+<section class="welcome">
+    <h1>Bem-vindo ao NEXOR!</h1>
+    <p>Conexões sem limites. Seu mundo começa aqui.</p>
+</section>
 
-        <h2 class="section-title">Explore o NEXOR</h2>
+<section class="profile-card">
 
-        <section class="cards">
+    <div class="cover" id="cover"></div>
 
-            <div class="card">
-                <h3>Comunidades</h3>
-                <p>Encontre pessoas com os mesmos interesses e participe de comunidades.</p>
-                <button class="create">Explorar</button>
+    <div class="profile-content">
+        <img id="avatar" class="avatar"
+        src="https://placehold.co/200x200/18375d/ffffff?text=N"
+        alt="Foto de perfil">
+
+        <div class="profile-info">
+            <h2 id="displayName">Seu nome</h2>
+            <p class="username" id="displayUsername">@seuusuario</p>
+            <p class="description" id="displayDescription">
+                Conte um pouco sobre você.
+            </p>
+
+            <div class="status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="displayStatus">Online</span>
             </div>
+        </div>
 
-            <div class="card">
-                <h3>Salas de voz</h3>
-                <p>Converse com seus amigos em tempo real.</p>
-                <button class="create">Entrar</button>
-            </div>
+        <button class="edit-button" id="openEditor">
+            ✎ Editar perfil
+        </button>
+    </div>
+</section>
 
-            <div class="card">
-                <h3>Transmissões</h3>
-                <p>Compartilhe sua tela, câmera e áudio com outras pessoas.</p>
-                <button class="create">Explorar</button>
-            </div>
+<h2 class="section-title">Explore o NEXOR</h2>
 
-            <div class="card">
-                <h3>Mensagens</h3>
-                <p>Converse e mantenha contato com sua comunidade.</p>
-                <button class="create">Abrir</button>
-            </div>
+<section class="cards">
+    <div class="card">
+        <h3>Comunidades</h3>
+        <p>Encontre pessoas com os mesmos interesses e participe de comunidades.</p>
+    </div>
 
-        </section>
+    <div class="card">
+        <h3>Salas de voz</h3>
+        <p>Converse com seus amigos em tempo real.</p>
+    </div>
 
-    </main>
+    <div class="card">
+        <h3>Transmissões</h3>
+        <p>Compartilhe sua tela, câmera e áudio com outras pessoas.</p>
+    </div>
+
+    <div class="card">
+        <h3>Mensagens</h3>
+        <p>Converse e mantenha contato com sua comunidade.</p>
+    </div>
+</section>
+
+</main>
 </div>
+
+<div class="modal" id="editor">
+<div class="modal-box">
+
+<h2>Personalizar perfil</h2>
+
+<div class="field">
+<label>Foto de perfil</label>
+<label class="upload">
+Escolher foto da galeria
+<input type="file" id="avatarInput" accept="image/*">
+</label>
+<img id="avatarPreview" class="preview" alt="Prévia da foto">
+</div>
+
+<div class="field">
+<label>Foto de capa</label>
+<label class="upload">
+Escolher imagem de capa
+<input type="file" id="coverInput" accept="image/*">
+</label>
+</div>
+
+<div class="field">
+<label>Nome de exibição</label>
+<input type="text" id="nameInput" maxlength="40">
+</div>
+
+<div class="field">
+<label>Nome de usuário</label>
+<input type="text" id="usernameInput" maxlength="25">
+</div>
+
+<div class="field">
+<label>Sobre você</label>
+<textarea id="descriptionInput" maxlength="180"
+placeholder="Conte um pouco sobre você..."></textarea>
+</div>
+
+<div class="field">
+<label>Status</label>
+<select id="statusInput">
+<option value="Online">Online</option>
+<option value="Ausente">Ausente</option>
+<option value="Não perturbe">Não perturbe</option>
+</select>
+</div>
+
+<div class="actions">
+<button class="cancel" id="cancelEditor">Cancelar</button>
+<button class="save-button" id="saveProfile">Salvar perfil</button>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://fuzgqjgyjijtpmwyltld.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+let avatarData = "";
+let coverData = "";
+
+function showProfile() {
+    const profile = JSON.parse(
+        localStorage.getItem("nexor_profile") || "{}"
+    );
+
+    $("displayName").textContent = profile.name || "Seu nome";
+    $("displayUsername").textContent = profile.username
+        ? "@" + profile.username.replace(/^@/, "")
+        : "@seuusuario";
+    $("displayDescription").textContent =
+        profile.description || "Conte um pouco sobre você.";
+
+    $("displayStatus").textContent = profile.status || "Online";
+
+    $("statusDot").style.background =
+        profile.status === "Ausente" ? "#eab308" :
+        profile.status === "Não perturbe" ? "#ef4444" :
+        "#35d58a";
+
+    $("avatar").src = profile.avatar ||
+        "https://placehold.co/200x200/18375d/ffffff?text=N";
+
+    $("cover").style.backgroundImage = profile.cover
+        ? `url("${profile.cover}")`
+        : "linear-gradient(120deg, #071b3b, #075da5, #552a91)";
+}
+
+function openEditor() {
+    const profile = JSON.parse(
+        localStorage.getItem("nexor_profile") || "{}"
+    );
+
+    $("nameInput").value = profile.name || "";
+    $("usernameInput").value = profile.username || "";
+    $("descriptionInput").value = profile.description || "";
+    $("statusInput").value = profile.status || "Online";
+
+    avatarData = profile.avatar || "";
+    coverData = profile.cover || "";
+
+    $("avatarPreview").style.display = "none";
+    $("editor").classList.add("open");
+}
+
+function readImage(file, callback) {
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Escolha um arquivo de imagem.");
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Por enquanto, escolha imagens de até 2 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => callback(reader.result);
+    reader.readAsDataURL(file);
+}
+
+$("avatarInput").addEventListener("change", event => {
+    readImage(event.target.files[0], data => {
+        avatarData = data;
+        $("avatarPreview").src = data;
+        $("avatarPreview").style.display = "block";
+    });
+});
+
+$("coverInput").addEventListener("change", event => {
+    readImage(event.target.files[0], data => {
+        coverData = data;
+        alert("Imagem de capa selecionada!");
+    });
+});
+
+$("openEditor").addEventListener("click", openEditor);
+
+$("cancelEditor").addEventListener("click", () => {
+    $("editor").classList.remove("open");
+});
+
+$("saveProfile").addEventListener("click", () => {
+    const profile = {
+        name: $("nameInput").value.trim(),
+        username: $("usernameInput").value.trim().replace(/^@/, ""),
+        description: $("descriptionInput").value.trim(),
+        status: $("statusInput").value,
+        avatar: avatarData,
+        cover: coverData
+    };
+
+    if (!profile.name || !profile.username) {
+        alert("Preencha seu nome e nome de usuário.");
+        return;
+    }
+
+    try {
+        localStorage.setItem("nexor_profile", JSON.stringify(profile));
+        showProfile();
+        $("editor").classList.remove("open");
+        alert("Perfil salvo neste dispositivo!");
+    } catch (error) {
+        alert("Não foi possível salvar. Tente imagens menores.");
+    }
+});
+
+$("logout").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert("Não foi possível sair: " + error.message);
+        return;
+    }
+
+    window.location.href = "login.html";
+});
+
+showProfile();
+</script>
+
 </body>
 </html>
+
