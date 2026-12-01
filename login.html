@@ -2,166 +2,202 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entrar | NEXOR</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | NEXOR</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-body {
-    background: #080d19;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-}
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070b18;
+      color: white;
+      padding: 20px;
+    }
 
-.container {
-    width: 100%;
-    max-width: 400px;
-}
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      background: #10182b;
+      border: 1px solid #203b65;
+      border-radius: 18px;
+      box-shadow: 0 0 35px #006eff20;
+    }
 
-.logo {
-    text-align: center;
-    color: #168cff;
-    font-size: 48px;
-    font-weight: bold;
-    letter-spacing: 6px;
-    margin-bottom: 10px;
-}
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      color: #27a9ff;
+      letter-spacing: 3px;
+    }
 
-.subtitle {
-    text-align: center;
-    color: #a9b9d0;
-    margin-bottom: 40px;
-}
+    .subtitle {
+      text-align: center;
+      color: #9baac4;
+      margin: 12px 0 30px;
+    }
 
-h2 {
-    margin-bottom: 25px;
-    font-size: 25px;
-}
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      color: #dce8ff;
+    }
 
-label {
-    display: block;
-    margin: 18px 0 8px;
-    color: #cbd5e1;
-    font-size: 14px;
-}
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9px;
+      border: 1px solid #30486c;
+      background: #080f20;
+      color: white;
+      outline: none;
+    }
 
-input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #243650;
-    border-radius: 9px;
-    background: #111c2e;
-    color: white;
-    outline: none;
-}
+    input:focus {
+      border-color: #27a9ff;
+    }
 
-input:focus {
-    border-color: #168cff;
-}
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #0878ed, #18c8e8);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-.forgot {
-    display: block;
-    text-align: right;
-    margin-top: 12px;
-    color: #00cfff;
-    text-decoration: none;
-    font-size: 13px;
-}
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
 
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 9px;
-    background: #168cff;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
+    #mensagem {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ff9b9b;
+    }
 
-.divider {
-    text-align: center;
-    color: #718096;
-    margin: 25px 0;
-    font-size: 13px;
-}
+    .cadastro {
+      margin-top: 25px;
+      text-align: center;
+      color: #9baac4;
+      font-size: 14px;
+    }
 
-.social {
-    background: #111c2e;
-    border: 1px solid #243650;
-    margin-top: 12px;
-}
-
-.footer {
-    text-align: center;
-    color: #a9b9d0;
-    margin-top: 30px;
-    font-size: 14px;
-}
-
-a {
-    color: #00cfff;
-    text-decoration: none;
-}
-</style>
+    a {
+      color: #27a9ff;
+      text-decoration: none;
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
 
-    <div class="logo">NEXOR</div>
+  <div class="container">
+    <h1>NEXOR</h1>
     <p class="subtitle">Conexões sem limites</p>
 
-    <h2>Bem-vindo de volta!</h2>
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Seu e-mail"
+        required
+      >
 
-    <form>
-        <label>E-mail</label>
-        <input type="email"
-        placeholder="Seu e-mail">
+      <label for="senha">Senha</label>
+      <input
+        type="password"
+        id="senha"
+        placeholder="Sua senha"
+        required
+      >
 
-        <label>Senha</label>
-        <input type="password"
-        placeholder="Sua senha">
-
-        <a href="#" class="forgot">
-        Esqueceu sua senha?
-        </a>
-
-        <button type="button">
+      <button type="submit" id="botao">
         Entrar
-        </button>
+      </button>
     </form>
 
-    <div class="divider">
-    OU ENTRE COM
+    <p id="mensagem"></p>
+
+    <div class="cadastro">
+      Ainda não tem conta?
+      <a href="cadastro.html">Criar conta</a>
     </div>
+  </div>
 
-    <button class="social" type="button">
-    Continuar com Google
-    </button>
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    <button class="social" type="button">
-    Continuar com Apple
-    </button>
+    const SUPABASE_URL =
+      "https://fuzgqjgyjijtpmwyltld.supabase.co";
 
-    <p class="footer">
-    Ainda não tem conta?
-    <a href="cadastro.html">Criar conta</a>
-    </p>
+    const SUPABASE_KEY =
+      "sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
 
-</div>
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const botao = document.getElementById("botao");
+    const mensagem = document.getElementById("mensagem");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      botao.disabled = true;
+      botao.textContent = "Entrando...";
+      mensagem.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
+
+      try {
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email: email,
+            password: senha
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        mensagem.style.color = "#50e3a4";
+        mensagem.textContent = "Login realizado! Abrindo NEXOR...";
+
+        window.location.href = "dashboard.html";
+
+      } catch (error) {
+        mensagem.style.color = "#ff9b9b";
+        mensagem.textContent =
+          error.message || "Não foi possível entrar.";
+
+        botao.disabled = false;
+        botao.textContent = "Entrar";
+      }
+    });
+  </script>
+
 </body>
 </html>
