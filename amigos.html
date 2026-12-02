@@ -1,1 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXOR | Amigos</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+button, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #0d1525;
+  border-right: 1px solid #1c2c44;
+  padding: 25px 18px;
+}
+.logo {
+  color: #168cff;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+}
+.menu-title {
+  color: #64748b;
+  font-size: 11px;
+  margin: 25px 0 12px;
+  letter-spacing: 2px;
+}
+.menu-item {
+  display: block;
+  padding: 13px;
+  margin-bottom: 7px;
+  color: #a9b9d0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.menu-item.active {
+  background: #142d4c;
+  color: #39a5ff;
+}
+.main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.header h2 {
+  font-size: 22px;
+}
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+.logout, .refresh {
+  background: #19283e;
+  color: #a9c5e8;
+  border: 1px solid #30486c;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+.welcome {
+  margin-bottom: 28px;
+}
+.welcome h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+.welcome p {
+  color: #94a3b8;
+}
+.notice {
+  display: none;
+  background: #2a2111;
+  border: 1px solid #6b5316;
+  color: #f2d48b;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+.notice a {
+  color: #8ecaff;
+}
+.panel {
+  background: #101b2d;
+  border: 1px solid #243650;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+.panel h3 {
+  color: #36a2ff;
+  margin-bottom: 16px;
+}
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #080f20;
+  color: white;
+  border: 1px solid #30486c;
+  border-radius: 8px;
+  outline: none;
+}
+.search-row input:focus {
+  border-color: #27a9ff;
+}
+.primary {
+  background: linear-gradient(90deg, #0878ed, #18bfe8);
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.secondary {
+  background: #26364d;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.danger {
+  background: #3a1f2a;
+  color: #ff9aa8;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.secondary:disabled, .danger:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.search-msg {
+  color: #8195b1;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.list {
+  margin-top: 14px;
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid #1c2c44;
+}
+.user-row:first-child {
+  border-top: none;
+}
+.user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #18375d;
+  flex-shrink: 0;
+}
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+.user-name {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.user-handle {
+  color: #39a5ff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.user-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.empty {
+  color: #8195b1;
+  font-size: 14px;
+  padding: 6px 0;
+}
+.label {
+  color: #8195b1;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .layout {
+    display: block;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #1c2c44;
+    padding: 18px;
+  }
+  .logo {
+    margin-bottom: 18px;
+  }
+  .menu-title {
+    margin-top: 15px;
+  }
+  .main {
+    padding: 22px 15px;
+  }
+  .welcome h1 {
+    font-size: 24px;
+  }
+  .search-row {
+    flex-direction: column;
+  }
+  .user-row {
+    flex-wrap: wrap;
+  }
+  .user-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+</style>
+</head>
+<body>
 
+<div class="layout">
+
+<aside class="sidebar">
+<div class="logo">NEXOR</div>
+
+<p class="menu-title">PRINCIPAL</p>
+<a class="menu-item" href="dashboard.html">⌂ Início</a>
+<div class="menu-item">◉ Comunidades</div>
+<a class="menu-item active" href="amigos.html">♧ Amigos</a>
+<div class="menu-item">✉ Mensagens</div>
+
+<p class="menu-title">COMUNICAÇÃO</p>
+<div class="menu-item">◉ Salas de voz</div>
+<div class="menu-item">▣ Transmissões</div>
+
+<p class="menu-title">CONTA</p>
+<div class="menu-item">⚙ Configurações</div>
+</aside>
+
+<main class="main">
+
+<header class="header">
+<h2>Amigos</h2>
+<div class="header-buttons">
+<button class="refresh" id="refresh">↻ Atualizar</button>
+<button class="logout" id="logout">Sair da conta</button>
+</div>
+</header>
+
+<section class="welcome">
+<h1>Seus amigos no NEXOR</h1>
+<p>Encontre pessoas, envie pedidos e fique perto de quem importa.</p>
+</section>
+
+<div class="notice" id="needProfile">
+Antes de adicionar amigos, complete seu perfil com nome e nome de usuário.
+<a href="dashboard.html">Ir para o dashboard</a>
+</div>
+
+<section class="panel">
+<h3>Adicionar amigo</h3>
+<div class="search-row">
+<input type="text" id="searchInput" maxlength="25"
+placeholder="Digite o nome de usuário (ex: maria)">
+<button class="primary" id="searchButton">Buscar</button>
+</div>
+<p class="search-msg" id="searchMsg"></p>
+<div class="list" id="searchResults"></div>
+</section>
+
+<section class="panel">
+<h3 id="receivedTitle">Pedidos recebidos</h3>
+<div class="list" id="receivedList"></div>
+</section>
+
+<section class="panel">
+<h3 id="sentTitle">Pedidos enviados</h3>
+<div class="list" id="sentList"></div>
+</section>
+
+<section class="panel">
+<h3 id="friendsTitle">Meus amigos</h3>
+<div class="list" id="friendsList"></div>
+</section>
+
+</main>
+</div>
+
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://fuzgqjgyjijtpmwyltld.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+const DEFAULT_AVATAR = "https://placehold.co/200x200/18375d/ffffff?text=N";
+
+let me = null;          // usuário logado
+let myProfile = null;   // meu perfil
+let friendships = [];   // pedidos e amizades em que participo
+
+/* CRIAR ELEMENTOS DE FORMA SEGURA (sem innerHTML) */
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function safeAvatar(url) {
+  return url && url.startsWith("https://") ? url : DEFAULT_AVATAR;
+}
+
+function statusColor(status) {
+  if (status === "Ausente") return "#eab308";
+  if (status === "Não perturbe") return "#ef4444";
+  return "#35d58a";
+}
+
+function makeButton(label, className, onClick) {
+  const button = el("button", className, label);
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await onClick();
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  return button;
+}
+
+/* LINHA DE USUÁRIO */
+function userRow(profile, buttons, showStatus) {
+  const row = el("div", "user-row");
+
+  const img = el("img", "user-avatar");
+  img.src = safeAvatar(profile?.avatar_url);
+  img.alt = "";
+
+  const info = el("div", "user-info");
+  info.append(
+    el("div", "user-name", profile?.name || "Sem nome"),
+    el("div", "user-handle", "@" + (profile?.username || "usuario"))
+  );
+
+  if (showStatus) {
+    const status = el("div", "user-status");
+    const dot = el("span", "status-dot");
+    dot.style.background = statusColor(profile?.status);
+    status.append(dot, el("span", "", profile?.status || "Online"));
+    info.append(status);
+  }
+
+  const actions = el("div", "user-actions");
+  buttons.forEach(button => actions.append(button));
+
+  row.append(img, info, actions);
+  return row;
+}
+
+function fillList(container, rows, emptyText) {
+  container.replaceChildren();
+
+  if (rows.length === 0) {
+    container.append(el("p", "empty", emptyText));
+    return;
+  }
+
+  rows.forEach(row => container.append(row));
+}
+
+/* BUSCAR PEDIDOS E AMIZADES */
+async function loadFriendships() {
+  const { data, error } = await supabase
+    .from("friendships")
+    .select(`
+      id, status, requester_id, addressee_id, created_at,
+      requester:profiles!friendships_requester_id_fkey(id, name, username, avatar_url, status),
+      addressee:profiles!friendships_addressee_id_fkey(id, name, username, avatar_url, status)
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    alert("Não foi possível carregar suas amizades: " + error.message);
+    return;
+  }
+
+  friendships = data || [];
+  renderLists();
+}
+
+/* AÇÕES */
+async function sendRequest(targetId) {
+  const { error } = await supabase
+    .from("friendships")
+    .insert({ requester_id: me.id, addressee_id: targetId });
+
+  if (error) {
+    if (error.code === "23505") {
+      alert("Já existe um pedido ou amizade com essa pessoa.");
+    } else {
+      alert("Não foi possível enviar o pedido: " + error.message);
+    }
+    return false;
+  }
+
+  return true;
+}
+
+async function acceptRequest(id) {
+  const { error } = await supabase
+    .from("friendships")
+    .update({ status: "accepted" })
+    .eq("id", id);
+
+  if (error) {
+    alert("Não foi possível aceitar: " + error.message);
+    return false;
+  }
+
+  return true;
+}
+
+async function deleteFriendship(id) {
+  const { error } = await supabase
+    .from("friendships")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Não foi possível concluir: " + error.message);
+    return false;
+  }
+
+  return true;
+}
+
+/* MOSTRAR LISTAS */
+function renderLists() {
+  const received = [];
+  const sent = [];
+  const friends = [];
+
+  friendships.forEach(item => {
+    const iAmRequester = item.requester_id === me.id;
+    const other = iAmRequester ? item.addressee : item.requester;
+
+    if (item.status === "accepted") {
+      friends.push(
+        userRow(other, [
+          makeButton("Remover", "danger", async () => {
+            if (!confirm("Remover essa pessoa dos seus amigos?")) return;
+            if (await deleteFriendship(item.id)) await loadFriendships();
+          })
+        ], true)
+      );
+    } else if (iAmRequester) {
+      sent.push(
+        userRow(other, [
+          makeButton("Cancelar pedido", "secondary", async () => {
+            if (await deleteFriendship(item.id)) await loadFriendships();
+          })
+        ], false)
+      );
+    } else {
+      received.push(
+        userRow(other, [
+          makeButton("Aceitar", "primary", async () => {
+            if (await acceptRequest(item.id)) await loadFriendships();
+          }),
+          makeButton("Recusar", "secondary", async () => {
+            if (await deleteFriendship(item.id)) await loadFriendships();
+          })
+        ], false)
+      );
+    }
+  });
+
+  $("receivedTitle").textContent = "Pedidos recebidos (" + received.length + ")";
+  $("sentTitle").textContent = "Pedidos enviados (" + sent.length + ")";
+  $("friendsTitle").textContent = "Meus amigos (" + friends.length + ")";
+
+  fillList($("receivedList"), received, "Nenhum pedido recebido.");
+  fillList($("sentList"), sent, "Nenhum pedido enviado.");
+  fillList($("friendsList"), friends, "Você ainda não tem amigos adicionados.");
+}
+
+/* BUSCAR USUÁRIOS */
+async function searchUsers() {
+  const raw = $("searchInput").value.trim().replace(/^@/, "");
+  const message = $("searchMsg");
+  const results = $("searchResults");
+
+  results.replaceChildren();
+  message.textContent = "";
+
+  if (raw.length < 2) {
+    message.textContent = "Digite pelo menos 2 caracteres.";
+    return;
+  }
+
+  if (!/^[A-Za-z0-9_.]+$/.test(raw)) {
+    message.textContent =
+      "Use apenas letras, números, _ ou . no nome de usuário.";
+    return;
+  }
+
+  // o caractere _ é curinga na busca, então protegemos ele
+  const term = raw.replace(/_/g, "\\_");
+
+  $("searchButton").disabled = true;
+  message.textContent = "Buscando...";
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, name, username, avatar_url, status")
+    .ilike("username", "%" + term + "%")
+    .neq("id", me.id)
+    .not("username", "is", null)
+    .limit(10);
+
+  $("searchButton").disabled = false;
+
+  if (error) {
+    message.textContent = "Erro na busca: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    message.textContent = "Nenhum usuário encontrado.";
+    return;
+  }
+
+  message.textContent = "";
+
+  data.forEach(person => {
+    const relation = friendships.find(item =>
+      item.requester_id === person.id || item.addressee_id === person.id
+    );
+
+    let buttons;
+
+    if (!relation) {
+      buttons = [
+        makeButton("Adicionar", "primary", async () => {
+          if (await sendRequest(person.id)) {
+            await loadFriendships();
+            await searchUsers();
+          }
+        })
+      ];
+    } else if (relation.status === "accepted") {
+      buttons = [el("span", "label", "Já são amigos")];
+    } else if (relation.requester_id === me.id) {
+      buttons = [el("span", "label", "Pedido enviado")];
+    } else {
+      buttons = [
+        makeButton("Aceitar pedido", "primary", async () => {
+          if (await acceptRequest(relation.id)) {
+            await loadFriendships();
+            await searchUsers();
+          }
+        })
+      ];
+    }
+
+    results.append(userRow(person, buttons, false));
+  });
+}
+
+/* EVENTOS */
+$("searchButton").addEventListener("click", searchUsers);
+
+$("searchInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") searchUsers();
+});
+
+$("refresh").addEventListener("click", loadFriendships);
+
+$("logout").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert("Não foi possível sair: " + error.message);
+    return;
+  }
+
+  window.location.href = "login.html";
+});
+
+/* INICIALIZAÇÃO */
+async function init() {
+  const { data } = await supabase.auth.getSession();
+
+  if (!data.session) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  me = data.session.user;
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("id, name, username")
+    .eq("id", me.id)
+    .maybeSingle();
+
+  myProfile = profile;
+
+  if (!myProfile || !myProfile.username) {
+    $("needProfile").style.display = "block";
+    $("searchInput").disabled = true;
+    $("searchButton").disabled = true;
+    fillList($("receivedList"), [], "Complete seu perfil para usar os amigos.");
+    fillList($("sentList"), [], "Complete seu perfil para usar os amigos.");
+    fillList($("friendsList"), [], "Complete seu perfil para usar os amigos.");
+    return;
+  }
+
+  await loadFriendships();
+}
+
+init();
+</script>
+
+</body>
+</html>
