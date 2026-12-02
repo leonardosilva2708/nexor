@@ -1,899 +1,858 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXOR | Seu espaço</title>
-
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
 body {
-    background: #080d19;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
-
 button, input, textarea, select {
-    font: inherit;
+  font: inherit;
 }
-
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
-
 .layout {
-    display: flex;
-    min-height: 100vh;
+  display: flex;
+  min-height: 100vh;
 }
-
 .sidebar {
-    width: 245px;
-    flex-shrink: 0;
-    background: #0d1525;
-    border-right: 1px solid #1c2c44;
-    padding: 25px 18px;
+  width: 245px;
+  flex-shrink: 0;
+  background: #0d1525;
+  border-right: 1px solid #1c2c44;
+  padding: 25px 18px;
 }
-
 .logo {
-    color: #168cff;
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 40px;
+  color: #168cff;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
 }
-
 .menu-title {
-    color: #64748b;
-    font-size: 11px;
-    margin: 25px 0 12px;
-    letter-spacing: 2px;
+  color: #64748b;
+  font-size: 11px;
+  margin: 25px 0 12px;
+  letter-spacing: 2px;
 }
-
 .menu-item {
-    padding: 13px;
-    margin-bottom: 7px;
-    color: #a9b9d0;
-    border-radius: 8px;
-    cursor: pointer;
+  padding: 13px;
+  margin-bottom: 7px;
+  color: #a9b9d0;
+  border-radius: 8px;
+  cursor: pointer;
 }
-
 .menu-item.active {
-    background: #142d4c;
-    color: #39a5ff;
+  background: #142d4c;
+  color: #39a5ff;
 }
-
 .main {
-    flex: 1;
-    padding: 30px;
-    min-width: 0;
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
 }
-
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
 }
-
 .header h2 {
-    font-size: 22px;
+  font-size: 22px;
 }
-
 .logout {
-    background: #19283e;
-    color: #a9c5e8;
-    border: 1px solid #30486c;
-    border-radius: 8px;
-    padding: 10px 15px;
+  background: #19283e;
+  color: #a9c5e8;
+  border: 1px solid #30486c;
+  border-radius: 8px;
+  padding: 10px 15px;
 }
-
 .welcome {
-    margin-bottom: 28px;
+  margin-bottom: 28px;
 }
-
 .welcome h1 {
-    font-size: 29px;
-    margin-bottom: 10px;
+  font-size: 29px;
+  margin-bottom: 10px;
 }
-
 .welcome p {
-    color: #94a3b8;
+  color: #94a3b8;
 }
-
 .profile-card {
-    background: #101b2d;
-    border: 1px solid #243650;
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 35px;
+  background: #101b2d;
+  border: 1px solid #243650;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 35px;
 }
-
 .cover {
-    height: 175px;
-    background: linear-gradient(120deg, #071b3b, #075da5, #552a91);
-    background-size: cover;
-    background-position: center;
+  height: 175px;
+  background: linear-gradient(120deg, #071b3b, #075da5, #552a91);
+  background-size: cover;
+  background-position: center;
 }
-
 .profile-content {
-    padding: 0 25px 25px;
-    position: relative;
+  padding: 0 25px 25px;
+  position: relative;
 }
-
 .avatar {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    border: 5px solid #101b2d;
-    background: #18375d;
-    object-fit: cover;
-    margin-top: -56px;
-    position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 5px solid #101b2d;
+  background: #18375d;
+  object-fit: cover;
+  margin-top: -56px;
+  position: relative;
 }
-
 .profile-info {
-    margin-top: 12px;
+  margin-top: 12px;
 }
-
 .profile-info h2 {
-    font-size: 25px;
-    margin-bottom: 6px;
+  font-size: 25px;
+  margin-bottom: 6px;
 }
-
 .username {
-    color: #39a5ff;
-    margin-bottom: 13px;
+  color: #39a5ff;
+  margin-bottom: 13px;
 }
-
 .description {
-    color: #a9b9d0;
-    line-height: 1.6;
-    margin-bottom: 16px;
-    overflow-wrap: anywhere;
+  color: #a9b9d0;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
 }
-
 .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #19283e;
-    color: #c4d5e9;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #19283e;
+  color: #c4d5e9;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
 }
-
 .status-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #35d58a;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #35d58a;
 }
-
 .edit-button, .save-button {
-    background: linear-gradient(90deg, #0878ed, #18bfe8);
-    color: white;
-    border: none;
-    padding: 12px 19px;
-    border-radius: 8px;
-    font-weight: bold;
+  background: linear-gradient(90deg, #0878ed, #18bfe8);
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 8px;
+  font-weight: bold;
 }
-
 .edit-button {
-    margin-top: 18px;
+  margin-top: 18px;
 }
-
 .section-title {
-    margin-bottom: 18px;
+  margin-bottom: 18px;
 }
-
 .cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
-
 .card {
-    background: #101b2d;
-    border: 1px solid #243650;
-    padding: 24px;
-    border-radius: 14px;
-    min-height: 145px;
+  background: #101b2d;
+  border: 1px solid #243650;
+  padding: 24px;
+  border-radius: 14px;
+  min-height: 145px;
 }
-
 .card h3 {
-    color: #36a2ff;
-    margin-bottom: 12px;
+  color: #36a2ff;
+  margin-bottom: 12px;
 }
-
 .card p {
-    color: #a9b9d0;
-    font-size: 14px;
-    line-height: 1.5;
+  color: #a9b9d0;
+  font-size: 14px;
+  line-height: 1.5;
 }
-
 .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000b;
-    z-index: 10;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
 }
-
 .modal.open {
-    display: flex;
+  display: flex;
 }
-
 .modal-box {
-    width: 100%;
-    max-width: 480px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #101b2d;
-    border: 1px solid #31517b;
-    border-radius: 15px;
-    padding: 25px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #101b2d;
+  border: 1px solid #31517b;
+  border-radius: 15px;
+  padding: 25px;
 }
-
 .modal-box h2 {
-    margin-bottom: 22px;
-    color: #39a5ff;
+  margin-bottom: 22px;
+  color: #39a5ff;
 }
-
 .field {
-    margin-bottom: 17px;
+  margin-bottom: 17px;
 }
-
 .field label {
-    display: block;
-    color: #c8d8ef;
-    font-size: 14px;
-    margin-bottom: 8px;
+  display: block;
+  color: #c8d8ef;
+  font-size: 14px;
+  margin-bottom: 8px;
 }
-
 .field input, .field textarea, .field select {
-    width: 100%;
-    padding: 12px;
-    background: #080f20;
-    color: white;
-    border: 1px solid #30486c;
-    border-radius: 8px;
-    outline: none;
+  width: 100%;
+  padding: 12px;
+  background: #080f20;
+  color: white;
+  border: 1px solid #30486c;
+  border-radius: 8px;
+  outline: none;
 }
-
 .field textarea {
-    min-height: 85px;
-    resize: vertical;
+  min-height: 85px;
+  resize: vertical;
 }
-
 .field input:focus, .field textarea:focus,
 .field select:focus {
-    border-color: #27a9ff;
+  border-color: #27a9ff;
 }
-
 .upload {
-    display: block;
-    background: #19283e;
-    border: 1px dashed #4385c5;
-    color: #8ecaff;
-    padding: 13px;
-    border-radius: 8px;
-    text-align: center;
-    cursor: pointer;
+  display: block;
+  background: #19283e;
+  border: 1px dashed #4385c5;
+  color: #8ecaff;
+  padding: 13px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
 }
-
 .upload input {
-    display: none;
+  display: none;
 }
-
 .preview {
-    width: 75px;
-    height: 75px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 12px auto;
-    display: none;
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 12px auto;
+  display: none;
 }
-
 .image-help {
-    color: #8195b1;
-    font-size: 12px;
-    margin-top: 7px;
-    line-height: 1.5;
+  color: #8195b1;
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.5;
 }
-
 .actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
 }
-
 .actions button {
-    flex: 1;
+  flex: 1;
 }
-
 .cancel {
-    background: #26364d;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
+  background: #26364d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
 }
-
 .save-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
+  opacity: 0.6;
+  cursor: wait;
 }
-
 @media (max-width: 650px) {
-    .layout {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-right: 0;
-        border-bottom: 1px solid #1c2c44;
-        padding: 18px;
-    }
-
-    .logo {
-        margin-bottom: 18px;
-    }
-
-    .menu-title {
-        margin-top: 15px;
-    }
-
-    .main {
-        padding: 22px 15px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome h1 {
-        font-size: 24px;
-    }
-
-    .cover {
-        height: 135px;
-    }
-
-    .profile-content {
-        padding: 0 17px 20px;
-    }
+  .layout {
+    display: block;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #1c2c44;
+    padding: 18px;
+  }
+  .logo {
+    margin-bottom: 18px;
+  }
+  .menu-title {
+    margin-top: 15px;
+  }
+  .main {
+    padding: 22px 15px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .welcome h1 {
+    font-size: 24px;
+  }
+  .cover {
+    height: 135px;
+  }
+  .profile-content {
+    padding: 0 17px 20px;
+  }
 }
 </style>
 </head>
-
 <body>
 
 <div class="layout">
 
 <aside class="sidebar">
-    <div class="logo">NEXOR</div>
+<div class="logo">NEXOR</div>
 
-    <p class="menu-title">PRINCIPAL</p>
-    <div class="menu-item active">⌂ Início</div>
-    <div class="menu-item">◉ Comunidades</div>
-    <div class="menu-item">♧ Amigos</div>
-    <div class="menu-item">✉ Mensagens</div>
+<p class="menu-title">PRINCIPAL</p>
+<div class="menu-item active">⌂ Início</div>
+<div class="menu-item">◉ Comunidades</div>
+<div class="menu-item">♧ Amigos</div>
+<div class="menu-item">✉ Mensagens</div>
 
-    <p class="menu-title">COMUNICAÇÃO</p>
-    <div class="menu-item">◉ Salas de voz</div>
-    <div class="menu-item">▣ Transmissões</div>
+<p class="menu-title">COMUNICAÇÃO</p>
+<div class="menu-item">◉ Salas de voz</div>
+<div class="menu-item">▣ Transmissões</div>
 
-    <p class="menu-title">CONTA</p>
-    <div class="menu-item">⚙ Configurações</div>
+<p class="menu-title">CONTA</p>
+<div class="menu-item">⚙ Configurações</div>
 </aside>
 
 <main class="main">
 
 <header class="header">
-    <h2>Seu espaço</h2>
-    <button class="logout" id="logout">Sair da conta</button>
+<h2>Seu espaço</h2>
+<button class="logout" id="logout">Sair da conta</button>
 </header>
 
 <section class="welcome">
-    <h1>Bem-vindo ao NEXOR!</h1>
-    <p>Conexões sem limites. Seu mundo começa aqui.</p>
+<h1>Bem-vindo ao NEXOR!</h1>
+<p>Conexões sem limites. Seu mundo começa aqui.</p>
 </section>
 
 <section class="profile-card">
+<div class="cover" id="cover"></div>
 
-    <div class="cover" id="cover"></div>
+<div class="profile-content">
+<img id="avatar" class="avatar"
+src="https://placehold.co/200x200/18375d/ffffff?text=N"
+alt="Foto de perfil">
 
-    <div class="profile-content">
+<div class="profile-info">
+<h2 id="displayName">Seu nome</h2>
+<p class="username" id="displayUsername">@seuusuario</p>
+<p class="description" id="displayDescription">
+Conte um pouco sobre você.
+</p>
 
-        <img id="avatar" class="avatar"
-        src="https://placehold.co/200x200/18375d/ffffff?text=N"
-        alt="Foto de perfil">
+<div class="status">
+<span class="status-dot" id="statusDot"></span>
+<span id="displayStatus">Online</span>
+</div>
+</div>
 
-        <div class="profile-info">
-            <h2 id="displayName">Seu nome</h2>
-            <p class="username" id="displayUsername">@seuusuario</p>
-
-            <p class="description" id="displayDescription">
-                Conte um pouco sobre você.
-            </p>
-
-            <div class="status">
-                <span class="status-dot" id="statusDot"></span>
-                <span id="displayStatus">Online</span>
-            </div>
-        </div>
-
-        <button class="edit-button" id="openEditor">
-            ✎ Editar perfil
-        </button>
-
-    </div>
+<button class="edit-button" id="openEditor">
+✎ Editar perfil
+</button>
+</div>
 </section>
 
 <h2 class="section-title">Explore o NEXOR</h2>
 
 <section class="cards">
+<div class="card">
+<h3>Comunidades</h3>
+<p>Encontre pessoas com os mesmos interesses e participe de comunidades.</p>
+</div>
 
-    <div class="card">
-        <h3>Comunidades</h3>
-        <p>Encontre pessoas com os mesmos interesses e participe de comunidades.</p>
-    </div>
+<div class="card">
+<h3>Salas de voz</h3>
+<p>Converse com seus amigos em tempo real.</p>
+</div>
 
-    <div class="card">
-        <h3>Salas de voz</h3>
-        <p>Converse com seus amigos em tempo real.</p>
-    </div>
+<div class="card">
+<h3>Transmissões</h3>
+<p>Compartilhe sua tela, câmera e áudio com outras pessoas.</p>
+</div>
 
-    <div class="card">
-        <h3>Transmissões</h3>
-        <p>Compartilhe sua tela, câmera e áudio com outras pessoas.</p>
-    </div>
-
-    <div class="card">
-        <h3>Mensagens</h3>
-        <p>Converse e mantenha contato com sua comunidade.</p>
-    </div>
-
+<div class="card">
+<h3>Mensagens</h3>
+<p>Converse e mantenha contato com sua comunidade.</p>
+</div>
 </section>
 
 </main>
 </div>
 
 <!-- EDITOR DE PERFIL -->
-
 <div class="modal" id="editor">
-
 <div class="modal-box">
-
 <h2>Personalizar perfil</h2>
 
 <div class="field">
-    <label>Foto de perfil</label>
-
-    <label class="upload">
-        Escolher foto da galeria
-        <input type="file" id="avatarInput"
-        accept="image/jpeg,image/png,image/webp">
-    </label>
-
-    <p class="image-help">
-        JPG, PNG ou WEBP. Máximo de 5 MB.
-        A imagem será comprimida automaticamente.
-    </p>
-
-    <img id="avatarPreview" class="preview"
-    alt="Prévia da foto">
+<label>Foto de perfil</label>
+<label class="upload">
+Escolher foto da galeria
+<input type="file" id="avatarInput"
+accept="image/jpeg,image/png,image/webp">
+</label>
+<p class="image-help">
+JPG, PNG ou WEBP. Máximo de 5 MB.
+A imagem será comprimida automaticamente.
+</p>
+<img id="avatarPreview" class="preview" alt="Prévia da foto">
 </div>
 
 <div class="field">
-    <label>Foto de capa</label>
-
-    <label class="upload">
-        Escolher imagem de capa
-        <input type="file" id="coverInput"
-        accept="image/jpeg,image/png,image/webp">
-    </label>
-
-    <p class="image-help">
-        JPG, PNG ou WEBP. Máximo de 10 MB.
-        A imagem será comprimida automaticamente.
-    </p>
+<label>Foto de capa</label>
+<label class="upload">
+Escolher imagem de capa
+<input type="file" id="coverInput"
+accept="image/jpeg,image/png,image/webp">
+</label>
+<p class="image-help">
+JPG, PNG ou WEBP. Máximo de 10 MB.
+A imagem será comprimida automaticamente.
+</p>
 </div>
 
 <div class="field">
-    <label>Nome de exibição</label>
-    <input type="text" id="nameInput" maxlength="40">
+<label>Nome de exibição</label>
+<input type="text" id="nameInput" maxlength="40">
 </div>
 
 <div class="field">
-    <label>Nome de usuário</label>
-    <input type="text" id="usernameInput" maxlength="25">
+<label>Nome de usuário</label>
+<input type="text" id="usernameInput" maxlength="25">
+<p class="image-help">
+De 3 a 25 caracteres: letras, números, _ ou .
+</p>
 </div>
 
 <div class="field">
-    <label>Sobre você</label>
-    <textarea id="descriptionInput" maxlength="180"
-    placeholder="Conte um pouco sobre você..."></textarea>
+<label>Sobre você</label>
+<textarea id="descriptionInput" maxlength="180"
+placeholder="Conte um pouco sobre você..."></textarea>
 </div>
 
 <div class="field">
-    <label>Status</label>
-    <select id="statusInput">
-        <option value="Online">Online</option>
-        <option value="Ausente">Ausente</option>
-        <option value="Não perturbe">Não perturbe</option>
-    </select>
+<label>Status</label>
+<select id="statusInput">
+<option value="Online">Online</option>
+<option value="Ausente">Ausente</option>
+<option value="Não perturbe">Não perturbe</option>
+</select>
 </div>
 
 <div class="actions">
-    <button class="cancel" id="cancelEditor">Cancelar</button>
-    <button class="save-button" id="saveProfile">Salvar perfil</button>
+<button class="cancel" id="cancelEditor">Cancelar</button>
+<button class="save-button" id="saveProfile">Salvar perfil</button>
 </div>
-
 </div>
 </div>
 
 <script type="module">
-
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL =
-"https://fuzgqjgyjijtpmwyltld.supabase.co";
+const SUPABASE_URL = "https://fuzgqjgyjijtpmwyltld.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
 
-const SUPABASE_KEY =
-"sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
-
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
 
-let avatarData = "";
-let coverData = "";
+const DEFAULT_AVATAR = "https://placehold.co/200x200/18375d/ffffff?text=N";
+const DEFAULT_COVER = "linear-gradient(120deg, #071b3b, #075da5, #552a91)";
 
-/* CARREGAR PERFIL */
+let currentUser = null;     // usuário logado
+let currentProfile = null;  // perfil salvo no Supabase
+let avatarBlob = null;      // nova foto escolhida (ainda não enviada)
+let coverBlob = null;       // nova capa escolhida (ainda não enviada)
 
+/* MOSTRAR PERFIL NA TELA */
 function showProfile() {
+  const profile = currentProfile || {};
 
-    const profile = JSON.parse(
-        localStorage.getItem("nexor_profile") || "{}"
+  $("displayName").textContent = profile.name || "Seu nome";
+
+  $("displayUsername").textContent = profile.username
+    ? "@" + profile.username.replace(/^@/, "")
+    : "@seuusuario";
+
+  $("displayDescription").textContent =
+    profile.description || "Conte um pouco sobre você.";
+
+  $("displayStatus").textContent = profile.status || "Online";
+
+  $("statusDot").style.background =
+    profile.status === "Ausente" ? "#eab308" :
+    profile.status === "Não perturbe" ? "#ef4444" :
+    "#35d58a";
+
+  $("avatar").src = profile.avatar_url || DEFAULT_AVATAR;
+
+  $("cover").style.backgroundImage = profile.cover_url
+    ? `url("${profile.cover_url}")`
+    : DEFAULT_COVER;
+}
+
+/* BUSCAR PERFIL NO SUPABASE */
+async function loadProfile() {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    alert("Não foi possível carregar seu perfil: " + error.message);
+    return null;
+  }
+
+  return data;
+}
+
+/* ENVIAR IMAGEM PARA O STORAGE */
+async function uploadImage(bucket, blob, prefix) {
+  const path = `${currentUser.id}/${prefix}-${Date.now()}.webp`;
+
+  const { error } = await supabase.storage
+    .from(bucket)
+    .upload(path, blob, {
+      contentType: blob.type || "image/webp",
+      cacheControl: "3600"
+    });
+
+  if (error) throw error;
+
+  const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+/* APAGAR IMAGEM ANTIGA (se falhar, não tem problema) */
+async function removeOldImage(bucket, url) {
+  try {
+    if (!url) return;
+    const part = url.split(`/${bucket}/`)[1];
+    if (!part) return;
+    await supabase.storage.from(bucket).remove([part.split("?")[0]]);
+  } catch (error) {
+    console.warn("Não foi possível apagar a imagem antiga:", error);
+  }
+}
+
+/* PASSAR PERFIL ANTIGO (localStorage) PARA O SUPABASE */
+async function migrateLocalProfile() {
+  try {
+    const local = JSON.parse(
+      localStorage.getItem("nexor_profile") || "{}"
     );
 
-    $("displayName").textContent =
-        profile.name || "Seu nome";
+    if (!local.name || !local.username) return;
 
-    $("displayUsername").textContent =
-        profile.username
-        ? "@" + profile.username.replace(/^@/, "")
-        : "@seuusuario";
+    let avatar_url = null;
+    let cover_url = null;
 
-    $("displayDescription").textContent =
-        profile.description || "Conte um pouco sobre você.";
+    if (local.avatar && local.avatar.startsWith("data:")) {
+      const blob = await (await fetch(local.avatar)).blob();
+      avatar_url = await uploadImage("avatars", blob, "avatar");
+    }
 
-    $("displayStatus").textContent =
-        profile.status || "Online";
+    if (local.cover && local.cover.startsWith("data:")) {
+      const blob = await (await fetch(local.cover)).blob();
+      cover_url = await uploadImage("covers", blob, "cover");
+    }
 
-    $("statusDot").style.background =
-        profile.status === "Ausente" ? "#eab308" :
-        profile.status === "Não perturbe" ? "#ef4444" :
-        "#35d58a";
+    const { data, error } = await supabase
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        name: local.name,
+        username: local.username.replace(/^@/, ""),
+        description: local.description || "",
+        status: local.status || "Online",
+        avatar_url,
+        cover_url,
+        updated_at: new Date().toISOString()
+      })
+      .select()
+      .single();
 
-    $("avatar").src = profile.avatar ||
-        "https://placehold.co/200x200/18375d/ffffff?text=N";
+    if (error) throw error;
 
-    $("cover").style.backgroundImage = profile.cover
-        ? `url("${profile.cover}")`
-        : "linear-gradient(120deg, #071b3b, #075da5, #552a91)";
+    currentProfile = data;
+    localStorage.removeItem("nexor_profile");
+  } catch (error) {
+    console.warn("Não foi possível migrar o perfil antigo:", error);
+  }
 }
 
 /* ABRIR EDITOR */
-
 function openEditor() {
+  const profile = currentProfile || {};
 
-    const profile = JSON.parse(
-        localStorage.getItem("nexor_profile") || "{}"
-    );
+  $("nameInput").value = profile.name || "";
+  $("usernameInput").value = profile.username || "";
+  $("descriptionInput").value = profile.description || "";
+  $("statusInput").value = profile.status || "Online";
 
-    $("nameInput").value = profile.name || "";
-    $("usernameInput").value = profile.username || "";
-    $("descriptionInput").value = profile.description || "";
-    $("statusInput").value = profile.status || "Online";
+  avatarBlob = null;
+  coverBlob = null;
 
-    avatarData = profile.avatar || "";
-    coverData = profile.cover || "";
-
+  if (profile.avatar_url) {
+    $("avatarPreview").src = profile.avatar_url;
+    $("avatarPreview").style.display = "block";
+  } else {
     $("avatarPreview").style.display = "none";
+  }
 
-    $("avatarInput").value = "";
-    $("coverInput").value = "";
+  $("avatarInput").value = "";
+  $("coverInput").value = "";
 
-    $("editor").classList.add("open");
+  $("editor").classList.add("open");
 }
 
-/* COMPRESSÃO AUTOMÁTICA DE IMAGENS */
-
+/* COMPRESSÃO AUTOMÁTICA DE IMAGENS (devolve um arquivo) */
 async function compressImage(file, maxDimension) {
+  let image;
 
-    let image;
+  try {
+    image = await createImageBitmap(file);
+  } catch (error) {
+    throw new Error("Não foi possível abrir essa imagem.");
+  }
 
-    try {
+  const ratio = Math.min(
+    1,
+    maxDimension / Math.max(image.width, image.height)
+  );
 
-        image = await createImageBitmap(file);
+  const width = Math.round(image.width * ratio);
+  const height = Math.round(image.height * ratio);
 
-    } catch (error) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
 
-        throw new Error(
-            "Não foi possível abrir essa imagem."
-        );
+  const ctx = canvas.getContext("2d");
 
-    }
-
-    const ratio = Math.min(
-        1,
-        maxDimension / Math.max(
-            image.width,
-            image.height
-        )
-    );
-
-    const width = Math.round(image.width * ratio);
-    const height = Math.round(image.height * ratio);
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = width;
-    canvas.height = height;
-
-    const ctx = canvas.getContext("2d");
-
-    if (!ctx) {
-        image.close?.();
-        throw new Error("Não foi possível processar a imagem.");
-    }
-
-    ctx.drawImage(
-        image,
-        0,
-        0,
-        width,
-        height
-    );
-
+  if (!ctx) {
     image.close?.();
+    throw new Error("Não foi possível processar a imagem.");
+  }
 
-    const blob = await new Promise(resolve => {
+  ctx.drawImage(image, 0, 0, width, height);
+  image.close?.();
 
-        canvas.toBlob(
-            result => resolve(result),
-            "image/webp",
-            0.82
-        );
+  const blob = await new Promise(resolve => {
+    canvas.toBlob(result => resolve(result), "image/webp", 0.82);
+  });
 
-    });
+  if (!blob) {
+    throw new Error("Falha ao comprimir a imagem.");
+  }
 
-    if (!blob) {
-        throw new Error("Falha ao comprimir a imagem.");
-    }
-
-    return await new Promise((resolve, reject) => {
-
-        const reader = new FileReader();
-
-        reader.onload = () => resolve(reader.result);
-
-        reader.onerror = () => reject(
-            new Error("Erro ao preparar a imagem.")
-        );
-
-        reader.readAsDataURL(blob);
-
-    });
+  return blob;
 }
 
-/* VALIDAR E CARREGAR IMAGENS */
-
+/* VALIDAR E PREPARAR IMAGENS */
 async function readImage(file, type, callback) {
+  if (!file) return;
 
-    if (!file) return;
+  const maxSize = type === "avatar"
+    ? 5 * 1024 * 1024
+    : 10 * 1024 * 1024;
 
-    const maxSize = type === "avatar"
-        ? 5 * 1024 * 1024
-        : 10 * 1024 * 1024;
+  const maxDimension = type === "avatar" ? 512 : 1600;
 
-    const maxDimension = type === "avatar"
-        ? 512
-        : 1600;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    alert("Formato inválido. Utilize JPG, PNG ou WEBP.");
+    return;
+  }
 
-    if (![
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ].includes(file.type)) {
+  if (file.size > maxSize) {
+    alert(
+      type === "avatar"
+        ? "A foto de perfil deve ter no máximo 5 MB."
+        : "A foto de capa deve ter no máximo 10 MB."
+    );
+    return;
+  }
 
-        alert("Formato inválido. Utilize JPG, PNG ou WEBP.");
+  try {
+    const compressed = await compressImage(file, maxDimension);
+    callback(compressed);
 
-        return;
-    }
-
-    if (file.size > maxSize) {
-
-        alert(
-            type === "avatar"
-            ? "A foto de perfil deve ter no máximo 5 MB."
-            : "A foto de capa deve ter no máximo 10 MB."
-        );
-
-        return;
-    }
-
-    try {
-
-        const compressed = await compressImage(
-            file,
-            maxDimension
-        );
-
-        callback(compressed);
-
-        alert(
-            type === "avatar"
-            ? "Foto de perfil carregada e comprimida com sucesso!"
-            : "Foto de capa carregada e comprimida com sucesso!"
-        );
-
-    } catch (error) {
-
-        alert(error.message || "Erro ao carregar imagem.");
-
-    }
+    alert(
+      type === "avatar"
+        ? "Foto de perfil carregada e comprimida com sucesso!"
+        : "Foto de capa carregada e comprimida com sucesso!"
+    );
+  } catch (error) {
+    alert(error.message || "Erro ao carregar imagem.");
+  }
 }
 
 /* FOTO DE PERFIL */
-
 $("avatarInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
 
-    const file = event.target.files[0];
-
-    await readImage(file, "avatar", data => {
-
-        avatarData = data;
-
-        $("avatarPreview").src = data;
-
-        $("avatarPreview").style.display = "block";
-
-    });
-
+  await readImage(file, "avatar", blob => {
+    avatarBlob = blob;
+    $("avatarPreview").src = URL.createObjectURL(blob);
+    $("avatarPreview").style.display = "block";
+  });
 });
 
 /* FOTO DE CAPA */
-
 $("coverInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
 
-    const file = event.target.files[0];
-
-    await readImage(file, "cover", data => {
-
-        coverData = data;
-
-    });
-
+  await readImage(file, "cover", blob => {
+    coverBlob = blob;
+  });
 });
 
 /* ABRIR E FECHAR EDITOR */
-
 $("openEditor").addEventListener("click", openEditor);
 
 $("cancelEditor").addEventListener("click", () => {
-
-    $("editor").classList.remove("open");
-
+  $("editor").classList.remove("open");
 });
 
-/* SALVAR PERFIL */
+/* SALVAR PERFIL NO SUPABASE */
+$("saveProfile").addEventListener("click", async () => {
+  const button = $("saveProfile");
 
-$("saveProfile").addEventListener("click", () => {
+  const name = $("nameInput").value.trim();
+  const username = $("usernameInput").value.trim().replace(/^@/, "");
 
-    const button = $("saveProfile");
+  if (!name || !username) {
+    alert("Preencha seu nome e nome de usuário.");
+    return;
+  }
 
-    const profile = {
+  if (!/^[A-Za-z0-9_.]{3,25}$/.test(username)) {
+    alert(
+      "O nome de usuário deve ter de 3 a 25 caracteres, " +
+      "usando apenas letras, números, _ ou ."
+    );
+    return;
+  }
 
-        name: $("nameInput").value.trim(),
+  button.disabled = true;
+  button.textContent = "Salvando...";
 
-        username: $("usernameInput").value
-            .trim()
-            .replace(/^@/, ""),
+  try {
+    let avatar_url = currentProfile?.avatar_url || null;
+    let cover_url = currentProfile?.cover_url || null;
+    const oldAvatar = avatar_url;
+    const oldCover = cover_url;
 
+    if (avatarBlob) {
+      avatar_url = await uploadImage("avatars", avatarBlob, "avatar");
+    }
+
+    if (coverBlob) {
+      cover_url = await uploadImage("covers", coverBlob, "cover");
+    }
+
+    const { data, error } = await supabase
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        name,
+        username,
         description: $("descriptionInput").value.trim(),
-
         status: $("statusInput").value,
+        avatar_url,
+        cover_url,
+        updated_at: new Date().toISOString()
+      })
+      .select()
+      .single();
 
-        avatar: avatarData,
+    if (error) throw error;
 
-        cover: coverData
+    if (avatarBlob) removeOldImage("avatars", oldAvatar);
+    if (coverBlob) removeOldImage("covers", oldCover);
 
-    };
+    currentProfile = data;
+    avatarBlob = null;
+    coverBlob = null;
+    localStorage.removeItem("nexor_profile");
 
-    if (!profile.name || !profile.username) {
-
-        alert("Preencha seu nome e nome de usuário.");
-
-        return;
-
+    showProfile();
+    $("editor").classList.remove("open");
+    alert("Perfil salvo na sua conta!");
+  } catch (error) {
+    if (error.code === "23505") {
+      alert("Esse nome de usuário já está em uso. Escolha outro.");
+    } else {
+      alert(
+        "Não foi possível salvar o perfil: " +
+        (error.message || "erro desconhecido")
+      );
     }
-
-    button.disabled = true;
-
-    button.textContent = "Salvando...";
-
-    try {
-
-        localStorage.setItem(
-            "nexor_profile",
-            JSON.stringify(profile)
-        );
-
-        showProfile();
-
-        $("editor").classList.remove("open");
-
-        alert("Perfil salvo neste dispositivo!");
-
-    } catch (error) {
-
-        alert(
-            "Não foi possível salvar o perfil. " +
-            "O armazenamento do navegador pode estar cheio."
-        );
-
-    } finally {
-
-        button.disabled = false;
-
-        button.textContent = "Salvar perfil";
-
-    }
-
+  } finally {
+    button.disabled = false;
+    button.textContent = "Salvar perfil";
+  }
 });
 
 /* SAIR DA CONTA */
-
 $("logout").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
 
-    const { error } = await supabase.auth.signOut();
+  if (error) {
+    alert("Não foi possível sair: " + error.message);
+    return;
+  }
 
-    if (error) {
-
-        alert("Não foi possível sair: " + error.message);
-
-        return;
-
-    }
-
-    window.location.href = "login.html";
-
+  window.location.href = "login.html";
 });
 
 /* INICIALIZAÇÃO */
+async function init() {
+  const { data } = await supabase.auth.getSession();
 
-showProfile();
+  if (!data.session) {
+    window.location.href = "login.html";
+    return;
+  }
 
+  currentUser = data.session.user;
+  currentProfile = await loadProfile();
+
+  if (!currentProfile) {
+    await migrateLocalProfile();
+  }
+
+  showProfile();
+}
+
+init();
 </script>
 
 </body>
