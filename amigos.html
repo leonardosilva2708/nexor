@@ -281,7 +281,7 @@ button {
 <a class="menu-item" href="dashboard.html">⌂ Início</a>
 <div class="menu-item">◉ Comunidades</div>
 <a class="menu-item active" href="amigos.html">♧ Amigos</a>
-<div class="menu-item">✉ Mensagens</div>
+<a class="menu-item" href="mensagens.html">✉ Mensagens</a>
 
 <p class="menu-title">COMUNICAÇÃO</p>
 <div class="menu-item">◉ Salas de voz</div>
@@ -353,11 +353,10 @@ const $ = id => document.getElementById(id);
 
 const DEFAULT_AVATAR = "https://placehold.co/200x200/18375d/ffffff?text=N";
 
-let me = null;          // usuário logado
-let myProfile = null;   // meu perfil
-let friendships = [];   // pedidos e amizades em que participo
+let me = null;
+let myProfile = null;
+let friendships = [];
 
-/* CRIAR ELEMENTOS DE FORMA SEGURA (sem innerHTML) */
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -390,7 +389,6 @@ function makeButton(label, className, onClick) {
   return button;
 }
 
-/* LINHA DE USUÁRIO */
 function userRow(profile, buttons, showStatus) {
   const row = el("div", "user-row");
 
@@ -430,7 +428,6 @@ function fillList(container, rows, emptyText) {
   rows.forEach(row => container.append(row));
 }
 
-/* BUSCAR PEDIDOS E AMIZADES */
 async function loadFriendships() {
   const { data, error } = await supabase
     .from("friendships")
@@ -450,7 +447,6 @@ async function loadFriendships() {
   renderLists();
 }
 
-/* AÇÕES */
 async function sendRequest(targetId) {
   const { error } = await supabase
     .from("friendships")
@@ -496,7 +492,6 @@ async function deleteFriendship(id) {
   return true;
 }
 
-/* MOSTRAR LISTAS */
 function renderLists() {
   const received = [];
   const sent = [];
@@ -546,7 +541,6 @@ function renderLists() {
   fillList($("friendsList"), friends, "Você ainda não tem amigos adicionados.");
 }
 
-/* BUSCAR USUÁRIOS */
 async function searchUsers() {
   const raw = $("searchInput").value.trim().replace(/^@/, "");
   const message = $("searchMsg");
@@ -566,7 +560,6 @@ async function searchUsers() {
     return;
   }
 
-  // o caractere _ é curinga na busca, então protegemos ele
   const term = raw.replace(/_/g, "\\_");
 
   $("searchButton").disabled = true;
@@ -629,7 +622,6 @@ async function searchUsers() {
   });
 }
 
-/* EVENTOS */
 $("searchButton").addEventListener("click", searchUsers);
 
 $("searchInput").addEventListener("keydown", event => {
@@ -649,7 +641,6 @@ $("logout").addEventListener("click", async () => {
   window.location.href = "login.html";
 });
 
-/* INICIALIZAÇÃO */
 async function init() {
   const { data } = await supabase.auth.getSession();
 
