@@ -330,7 +330,7 @@ button {
 <div class="menu-item active">⌂ Início</div>
 <div class="menu-item">◉ Comunidades</div>
 <a class="menu-item" href="amigos.html">♧ Amigos</a>
-<div class="menu-item">✉ Mensagens</div>
+<a class="menu-item" href="mensagens.html">✉ Mensagens</a>
 
 <p class="menu-title">COMUNICAÇÃO</p>
 <div class="menu-item">◉ Salas de voz</div>
@@ -487,10 +487,10 @@ const $ = id => document.getElementById(id);
 const DEFAULT_AVATAR = "https://placehold.co/200x200/18375d/ffffff?text=N";
 const DEFAULT_COVER = "linear-gradient(120deg, #071b3b, #075da5, #552a91)";
 
-let currentUser = null;     // usuário logado
-let currentProfile = null;  // perfil salvo no Supabase
-let avatarBlob = null;      // nova foto escolhida (ainda não enviada)
-let coverBlob = null;       // nova capa escolhida (ainda não enviada)
+let currentUser = null;
+let currentProfile = null;
+let avatarBlob = null;
+let coverBlob = null;
 
 /* MOSTRAR PERFIL NA TELA */
 function showProfile() {
@@ -552,7 +552,7 @@ async function uploadImage(bucket, blob, prefix) {
   return data.publicUrl;
 }
 
-/* APAGAR IMAGEM ANTIGA (se falhar, não tem problema) */
+/* APAGAR IMAGEM ANTIGA */
 async function removeOldImage(bucket, url) {
   try {
     if (!url) return;
@@ -564,7 +564,7 @@ async function removeOldImage(bucket, url) {
   }
 }
 
-/* PASSAR PERFIL ANTIGO (localStorage) PARA O SUPABASE */
+/* MIGRAR PERFIL ANTIGO */
 async function migrateLocalProfile() {
   try {
     const local = JSON.parse(
@@ -635,7 +635,7 @@ function openEditor() {
   $("editor").classList.add("open");
 }
 
-/* COMPRESSÃO AUTOMÁTICA DE IMAGENS (devolve um arquivo) */
+/* COMPRESSÃO AUTOMÁTICA DE IMAGENS */
 async function compressImage(file, maxDimension) {
   let image;
 
