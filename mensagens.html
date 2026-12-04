@@ -1,1 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXOR | Mensagens</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080d19;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;background:#0d1525;border-right:1px solid #1c2c44;padding:25px 18px}
+.logo{color:#168cff;font-size:30px;font-weight:bold;letter-spacing:4px;margin-bottom:40px}
+.menu-title{color:#64748b;font-size:11px;margin:25px 0 12px;letter-spacing:2px}
+.menu-item{display:block;padding:13px;margin-bottom:7px;color:#a9b9d0;border-radius:8px;text-decoration:none}
+.menu-item.active{background:#142d4c;color:#39a5ff}
+.main{flex:1;min-width:0;padding:25px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.header h1{font-size:24px}
+.logout{background:#19283e;color:#a9c5e8;border:1px solid #30486c;border-radius:8px;padding:10px 14px}
+.chat-layout{display:grid;grid-template-columns:300px minmax(0,1fr);height:calc(100vh - 100px);min-height:500px;background:#101b2d;border:1px solid #243650;border-radius:15px;overflow:hidden}
+.friends{border-right:1px solid #243650;overflow-y:auto;padding:18px}
+.friends h2{font-size:16px;color:#39a5ff;margin-bottom:14px}
+.friend{width:100%;display:flex;align-items:center;gap:11px;padding:11px;background:transparent;color:#fff;border:0;border-radius:9px;text-align:left;margin-bottom:5px}
+.friend:hover,.friend.selected{background:#1a3150}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#18375d;flex-shrink:0}
+.friend-info{min-width:0;flex:1}
+.friend-name{font-weight:bold;overflow-wrap:anywhere}
+.friend-handle{font-size:12px;color:#39a5ff;margin-top:4px}
+.empty{color:#8195b1;font-size:14px;line-height:1.5;padding:8px 0}
+.conversation{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-head{padding:16px 20px;border-bottom:1px solid #243650;display:flex;align-items:center;gap:12px;min-height:74px}
+.chat-head h2{font-size:17px}
+.chat-head p{font-size:12px;color:#8da3bf;margin-top:4px}
+.messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+.message{max-width:min(75%,560px);padding:11px 14px;border-radius:13px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.message.mine{align-self:flex-end;background:#075da5;border-bottom-right-radius:4px}
+.message.theirs{align-self:flex-start;background:#1b2b43;border-bottom-left-radius:4px}
+.message-time{font-size:10px;color:#c4d5e9;margin-top:5px;text-align:right}
+.composer{display:flex;gap:10px;padding:15px;border-top:1px solid #243650}
+.composer input{flex:1;min-width:0;background:#080f20;color:#fff;border:1px solid #30486c;border-radius:9px;padding:13px;outline:none}
+.composer input:focus{border-color:#27a9ff}
+.send{background:linear-gradient(90deg,#0878ed,#18bfe8);color:#fff;border:0;border-radius:9px;padding:0 20px;font-weight:bold}
+.send:disabled{opacity:.55;cursor:wait}
+.placeholder{margin:auto;text-align:center;padding:25px;color:#8195b1;line-height:1.6}
+.notice{display:none;background:#2a2111;border:1px solid #6b5316;color:#f2d48b;padding:12px 15px;border-radius:9px;margin-bottom:15px;line-height:1.5}
+@media(max-width:750px){
+ .layout{display:block}.sidebar{width:100%;padding:16px;border-right:0;border-bottom:1px solid #1c2c44}
+ .logo{margin-bottom:15px}.menu-title{margin-top:14px}.main{padding:15px}
+ .chat-layout{grid-template-columns:110px minmax(0,1fr);height:calc(100vh - 210px);min-height:430px}
+ .friends{padding:9px}.friends h2{font-size:13px}.friend{padding:8px;justify-content:center}
+ .friend .avatar{width:38px;height:38px}.friend-info{display:none}
+ .chat-head{padding:12px}.messages{padding:12px}.message{max-width:90%}
+ .composer{padding:10px}.send{padding:0 13px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">NEXOR</div>
+ <p class="menu-title">PRINCIPAL</p>
+ <a class="menu-item" href="dashboard.html">⌂ Início</a>
+ <div class="menu-item">◉ Comunidades</div>
+ <a class="menu-item" href="amigos.html">♧ Amigos</a>
+ <a class="menu-item active" href="mensagens.html">✉ Mensagens</a>
+ <p class="menu-title">COMUNICAÇÃO</p>
+ <div class="menu-item">◉ Salas de voz</div>
+ <div class="menu-item">▣ Transmissões</div>
+ <p class="menu-title">CONTA</p>
+ <div class="menu-item">⚙ Configurações</div>
+</aside>
+<main class="main">
+ <header class="header"><h1>Mensagens</h1><button class="logout" id="logout">Sair da conta</button></header>
+ <div class="notice" id="notice"></div>
+ <section class="chat-layout">
+  <aside class="friends"><h2>SEUS AMIGOS</h2><div id="friendList"><p class="empty">Carregando amigos...</p></div></aside>
+  <section class="conversation">
+   <header class="chat-head" id="chatHead"><div><h2>Suas conversas</h2><p>Escolha um amigo para começar.</p></div></header>
+   <div class="messages" id="messageList"><div class="placeholder">Suas mensagens privadas aparecerão aqui.</div></div>
+   <form class="composer" id="messageForm">
+    <input id="messageInput" type="text" maxlength="2000" placeholder="Escolha um amigo primeiro..." autocomplete="off" disabled>
+    <button class="send" id="sendButton" type="submit" disabled>Enviar</button>
+   </form>
+  </section>
+ </section>
+</main>
+</div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+const SUPABASE_URL = "https://fuzgqjgyjijtpmwyltld.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iQRSZUNOWZyCgm_DGuYLPA_Jd-ZPdSM";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const DEFAULT_AVATAR = "https://placehold.co/200x200/18375d/ffffff?text=N";
+
+let me = null;
+let friends = [];
+let selectedFriend = null;
+let realtimeChannel = null;
+let knownMessageIds = new Set();
+
+function avatarUrl(url) {
+  return url && url.startsWith("https://") ? url : DEFAULT_AVATAR;
+}
+
+function showNotice(message) {
+  $("notice").textContent = message;
+  $("notice").style.display = "block";
+}
+
+function hideNotice() {
+  $("notice").style.display = "none";
+}
+
+function renderFriends() {
+  const list = $("friendList");
+  list.replaceChildren();
+
+  if (!friends.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "Você ainda não tem amigos. Adicione pessoas na aba Amigos.";
+    list.append(p);
+    return;
+  }
+
+  friends.forEach(person => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "friend" + (selectedFriend?.id === person.id ? " selected" : "");
+
+    const img = document.createElement("img");
+    img.className = "avatar";
+    img.src = avatarUrl(person.avatar_url);
+    img.alt = "";
+
+    const info = document.createElement("span");
+    info.className = "friend-info";
+
+    const name = document.createElement("span");
+    name.className = "friend-name";
+    name.textContent = person.name || "Sem nome";
+
+    const handle = document.createElement("span");
+    handle.className = "friend-handle";
+    handle.textContent = "@" + (person.username || "usuario");
+
+    info.append(name, handle);
+    button.append(img, info);
+    button.addEventListener("click", () => openConversation(person));
+    list.append(button);
+  });
+}
+
+function renderHeader(person) {
+  const head = $("chatHead");
+  head.replaceChildren();
+
+  const img = document.createElement("img");
+  img.className = "avatar";
+  img.src = avatarUrl(person.avatar_url);
+  img.alt = "";
+
+  const info = document.createElement("div");
+  const name = document.createElement("h2");
+  name.textContent = person.name || "Sem nome";
+
+  const handle = document.createElement("p");
+  handle.textContent = "@" + (person.username || "usuario");
+
+  info.append(name, handle);
+  head.append(img, info);
+}
+
+function addMessage(message) {
+  if (knownMessageIds.has(message.id)) return;
+  knownMessageIds.add(message.id);
+
+  const emptyState = $("messageList").querySelector(".placeholder");
+  if (emptyState) emptyState.remove();
+
+  const wrap = document.createElement("div");
+  wrap.className = "message " + (message.sender_id === me.id ? "mine" : "theirs");
+
+  const content = document.createElement("div");
+  content.textContent = message.content;
+
+  const time = document.createElement("div");
+  time.className = "message-time";
+  const date = new Date(message.created_at);
+  time.textContent = date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  wrap.append(content, time);
+  $("messageList").append(wrap);
+  $("messageList").scrollTop = $("messageList").scrollHeight;
+}
+
+async function loadMessages() {
+  if (!selectedFriend) return;
+
+  knownMessageIds = new Set();
+  $("messageList").replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.className = "empty";
+  loading.textContent = "Carregando mensagens...";
+  $("messageList").append(loading);
+
+  const friendId = selectedFriend.id;
+
+  const { data, error } = await supabase
+    .from("messages")
+    .select("id,sender_id,receiver_id,content,created_at")
+    .or(
+      "and(sender_id.eq." + me.id + ",receiver_id.eq." + friendId + ")," +
+      "and(sender_id.eq." + friendId + ",receiver_id.eq." + me.id + ")"
+    )
+    .order("created_at", { ascending: true })
+    .limit(500);
+
+  if (selectedFriend.id !== friendId) return;
+
+  $("messageList").replaceChildren();
+
+  if (error) {
+    showNotice("Não foi possível carregar as mensagens: " + error.message);
+    return;
+  }
+
+  hideNotice();
+
+  (data || []).forEach(addMessage);
+
+  if (!data || data.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "placeholder";
+    empty.textContent = "Ainda não há mensagens. Envie a primeira!";
+    $("messageList").append(empty);
+  }
+}
+
+async function openConversation(person) {
+  selectedFriend = person;
+  renderFriends();
+  renderHeader(person);
+  $("messageInput").disabled = false;
+  $("sendButton").disabled = false;
+  $("messageInput").placeholder = "Escreva uma mensagem...";
+  await loadMessages();
+  $("messageInput").focus();
+}
+
+async function loadFriends() {
+  const { data, error } = await supabase
+    .from("friendships")
+    .select(`
+      id,status,requester_id,addressee_id,
+      requester:profiles!friendships_requester_id_fkey(id,name,username,avatar_url),
+      addressee:profiles!friendships_addressee_id_fkey(id,name,username,avatar_url)
+    `)
+    .eq("status", "accepted")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    showNotice("Não foi possível carregar seus amigos: " + error.message);
+    $("friendList").replaceChildren();
+    return;
+  }
+
+  friends = (data || [])
+    .map(item => item.requester_id === me.id ? item.addressee : item.requester)
+    .filter(Boolean);
+
+  renderFriends();
+}
+
+async function sendMessage(event) {
+  event.preventDefault();
+
+  if (!selectedFriend) return;
+
+  const input = $("messageInput");
+  const content = input.value.trim();
+  if (!content) return;
+
+  const button = $("sendButton");
+  button.disabled = true;
+
+  const { data, error } = await supabase
+    .from("messages")
+    .insert({
+      sender_id: me.id,
+      receiver_id: selectedFriend.id,
+      content
+    })
+    .select("id,sender_id,receiver_id,content,created_at")
+    .single();
+
+  button.disabled = false;
+
+  if (error) {
+    showNotice("Não foi possível enviar: " + error.message);
+    return;
+  }
+
+  hideNotice();
+  input.value = "";
+  if (data) addMessage(data);
+  input.focus();
+}
+
+function subscribeMessages() {
+  if (realtimeChannel) {
+    supabase.removeChannel(realtimeChannel);
+  }
+
+  realtimeChannel = supabase
+    .channel("nexor-private-messages-" + me.id)
+    .on(
+      "postgres_changes",
+      { event: "INSERT", schema: "public", table: "messages" },
+      payload => {
+        const msg = payload.new;
+        if (!selectedFriend) return;
+
+        const belongsToOpenChat =
+          (msg.sender_id === me.id && msg.receiver_id === selectedFriend.id) ||
+          (msg.sender_id === selectedFriend.id && msg.receiver_id === me.id);
+
+        if (belongsToOpenChat) addMessage(msg);
+      }
+    )
+    .subscribe(status => {
+      if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        showNotice("O chat abriu, mas a conexão em tempo real falhou. Atualize a página para tentar novamente.");
+      }
+    });
+}
+
+$("messageForm").addEventListener("submit", sendMessage);
+
+$("logout").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    showNotice("Não foi possível sair: " + error.message);
+    return;
+  }
+
+  window.location.href = "login.html";
+});
+
+async function init() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  me = data.session.user;
+  await loadFriends();
+  subscribeMessages();
+}
+
+init();
+</script>
+</body>
+</html>
